@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 import pytest
@@ -14,11 +15,18 @@ runner = CliRunner(mix_stderr=False)
 FIXTURES = Path(__file__).parent / "fixtures"
 CLASS_FIXTURE = FIXTURES / "class_basic.py"
 
+_ANSI_RE = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
+
+
+def _plain(text: str) -> str:
+    """Strip ANSI escapes and normalise whitespace; see test_cli._plain."""
+    return re.sub(r"\s+", " ", _ANSI_RE.sub("", text))
+
 
 def test_help_lists_class_method_flags() -> None:
     result = runner.invoke(app, ["characterize", "--help"])
     assert result.exit_code == 0
-    text = result.stdout
+    text = _plain(result.stdout)
     for opt in ["--class", "--method", "--allow-stateful"]:
         assert opt in text, f"missing option in help: {opt}"
 

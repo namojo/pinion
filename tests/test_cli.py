@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 import pytest
@@ -25,10 +26,25 @@ def test_help_lists_characterize() -> None:
     assert "characterize" in result.stdout
 
 
+_ANSI_RE = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
+
+
+def _plain(text: str) -> str:
+    """Strip ANSI escapes and collapse all whitespace to single spaces.
+
+    Typer/Rich help rendering wraps option names across columns with ANSI
+    color codes; the wrapping can split a flag like ``--function`` over
+    visual cells. CI runners without a TTY render this differently from
+    a developer's terminal, so a plain substring check fails on CI and
+    passes locally. Normalising lets the test assert on logical content.
+    """
+    return re.sub(r"\s+", " ", _ANSI_RE.sub("", text))
+
+
 def test_characterize_help_lists_known_options() -> None:
     result = runner.invoke(app, ["characterize", "--help"])
     assert result.exit_code == 0
-    text = result.stdout
+    text = _plain(result.stdout)
     for opt in [
         "--function",
         "--out",
