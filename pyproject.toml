@@ -4,13 +4,16 @@ build-backend = "hatchling.build"
 
 [project]
 name = "pinion-mcp"
-version = "0.1.0"
-description = "AI-Powered Characterization Test Generator MCP — pin legacy Python behavior into pytest tests so you can refactor safely."
+version = "0.3.1"
+description = "AI-Powered Characterization Test Generator MCP — lock legacy Python behavior into pytest so you can refactor safely."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "Apache-2.0" }
 authors = [
-    { name = "Pinion Contributors", email = "pinion@example.com" },
+    { name = "namojo" },
+]
+maintainers = [
+    { name = "namojo" },
 ]
 keywords = [
     "mcp",
@@ -24,17 +27,21 @@ keywords = [
     "testing",
 ]
 classifiers = [
-    "Development Status :: 3 - Alpha",
+    "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
     "License :: OSI Approved :: Apache Software License",
     "Operating System :: POSIX :: Linux",
     "Operating System :: MacOS",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Topic :: Software Development :: Testing",
     "Topic :: Software Development :: Quality Assurance",
     "Topic :: Software Development :: Code Generators",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
 ]
 dependencies = [
     "pydantic>=2.5",
@@ -58,16 +65,34 @@ pinion = "pinion.cli:app"
 pinion-mcp = "pinion.cli:mcp_serve_entry"
 
 [project.urls]
-Homepage = "https://example.com/pinion"
-Repository = "https://example.com/pinion"
-Documentation = "https://example.com/pinion/docs"
-Issues = "https://example.com/pinion/issues"
+Homepage = "https://github.com/namojo/pinion"
+Repository = "https://github.com/namojo/pinion"
+Documentation = "https://github.com/namojo/pinion/blob/main/docs/USER_GUIDE.md"
+"User Guide (English)" = "https://github.com/namojo/pinion/blob/main/docs/USER_GUIDE.md"
+"User Guide (한국어)" = "https://github.com/namojo/pinion/blob/main/docs/USER_GUIDE_kr.md"
+"Design Spec" = "https://github.com/namojo/pinion/blob/main/docs/SPEC.md"
+"Roadmap" = "https://github.com/namojo/pinion/blob/main/docs/V2_ROADMAP.md"
+Issues = "https://github.com/namojo/pinion/issues"
+Changelog = "https://github.com/namojo/pinion/releases"
 
 [tool.hatch.build.targets.wheel]
 packages = ["pinion"]
+# Hatchling already ships the entire `pinion/` package directory including
+# the `prompts/*.md` files because they live inside the package. A
+# previous force-include rule caused duplicate entries in the wheel; we
+# rely on the default include behaviour now.
 
-[tool.hatch.build.targets.wheel.force-include]
-"pinion/prompts" = "pinion/prompts"
+[tool.hatch.build.targets.sdist]
+include = [
+    "pinion/",
+    "tests/",
+    "examples/",
+    "docs/",
+    "README.md",
+    "README_kr.md",
+    "LICENSE",
+    "pyproject.toml",
+]
 
 [tool.ruff]
 line-length = 100

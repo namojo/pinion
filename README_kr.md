@@ -2,11 +2,11 @@
 
 > **레거시 코드의 현재 동작을 pytest로 고정 — 안심하고 리팩토링하세요.**
 
+[![PyPI](https://img.shields.io/pypi/v/pinion-mcp.svg)](https://pypi.org/project/pinion-mcp/)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-informational.svg)](https://www.python.org/)
 [![MCP](https://img.shields.io/badge/protocol-MCP-7c3aed.svg)](https://modelcontextprotocol.io/)
 [![Tests](https://img.shields.io/badge/tests-112%20passing-success.svg)](#)
-[![PyPI](https://img.shields.io/badge/pypi-coming%20soon-lightgrey.svg)](#)
 
 **Pinion**은 Python 함수·클래스 메서드를 읽고, AI가 입력 케이스를 자동 합성·격리 sandbox에서 실행한 결과를 **자기완결적인 `pytest` 파일로 자동 생성**하는 AI 회귀 테스트 도구입니다. CLI 단독 사용은 물론 stdio MCP(Model Context Protocol) 서버로도 동작하므로 Claude Code, Claude Desktop, Cursor, Cline, Codex CLI, Gemini CLI, Zed, `revfactory/harness` 등 MCP를 지원하는 모든 환경에서 동일하게 사용할 수 있습니다.
 
