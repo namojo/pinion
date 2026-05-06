@@ -5,9 +5,74 @@
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-informational.svg)](https://www.python.org/)
 [![MCP](https://img.shields.io/badge/protocol-MCP-7c3aed.svg)](https://modelcontextprotocol.io/)
+[![Tests](https://img.shields.io/badge/tests-112%20passing-success.svg)](#)
 [![PyPI](https://img.shields.io/badge/pypi-coming%20soon-lightgrey.svg)](#)
 
 Pinion is an **AI-powered characterization test generator** that reads a Python function, synthesizes representative inputs, captures the function's actual behavior in a sandbox, and emits a self-contained `pytest` file that pins that behavior. It runs as a CLI and as a stdio Model Context Protocol (MCP) server, so it works inside Claude Code, Codex CLI, Gemini CLI, and any harness that speaks MCP.
+
+> 🇰🇷 **한국어 사용자라면 ↓ [한국어 안내](#-한국어-안내) 섹션과 [`docs/USER_GUIDE.md`](docs/USER_GUIDE.md)를 먼저 보세요.**
+
+---
+
+## 🇰🇷 한국어 안내
+
+**Pinion**은 테스트가 없는 Python 레거시 함수·클래스 메서드에 AI가 회귀 안전망(Pytest 파일)을 자동으로 만들어 주는 오픈소스 도구입니다. *"리팩토링하려면 테스트가 필요하고, 테스트를 쓰려면 코드를 이해해야 한다"*는 레거시 모더니제이션의 닭-달걀 문제를 해결합니다.
+
+### 무엇이 다른가요?
+
+기존 OSS 도구의 한계와 Pinion의 차별점:
+
+| 기존 도구 | 한계 | Pinion이 해결하는 방식 |
+|---|---|---|
+| ApprovalTests · Pinning Test 라이브러리 | 사람이 입력 케이스를 직접 작성해야 함 | LLM이 코드 의미를 이해하고 입력을 자동 합성 |
+| Hypothesis (property-based) | 사람이 strategy를 직접 작성해야 함 | AST 분석으로 분기 구조를 파악하고 LLM이 경계값 추론 |
+| EvoSuite | Java 전용, 검색 기반 | Python 우선, LLM 추론 + `coverage.py` 게이트 하이브리드 |
+| Copilot / 챗봇 식 AI 보조 | 코드 제안만 함, 실행·커버리지·격리 없음 | 결정론(AST·sandbox·coverage)과 LLM을 명확히 분리 |
+
+### 핵심 기능
+
+- **함수 + 클래스 메서드 박제** — Python `ast` + LLM 입력 합성 + 격리 sandbox + `coverage.py` 게이트 + Pytest 파일 자동 생성
+- **5개 LLM provider 지원** — Anthropic Claude / OpenAI ChatGPT / **Google Gemini (무료 티어)** / 로컬 Ollama / 사내 LLM 게이트웨이. 환경변수 `PINION_LLM_PROVIDER` 한 줄로 전환
+- **MCP 표준 호환** — Claude Code / Codex CLI / Gemini CLI / `revfactory/harness` 등 stdio MCP 서버를 지원하는 모든 환경에서 무수정 동작
+- **사내 보안 친화** — stdio 격리, 외부 데이터 송신 0, 사내 LLM 게이트웨이 어댑터(`PINION_LLM_PROVIDER=enterprise-gateway`)가 사전 구성되어 정책 활성화 시 즉시 사용 가능
+
+### 1분 만에 시작하기 (Gemini 무료 티어 기준 — 비용 0원)
+
+```bash
+# 1) 설치
+pip install -e .   # PyPI 등재 전 임시. 이후엔 `pip install pinion-mcp`
+
+# 2) Google AI Studio에서 무료 키 발급 → https://aistudio.google.com/apikey
+export PINION_LLM_PROVIDER=gemini
+export GEMINI_API_KEY="AIza..."
+
+# 3) 박제 실행 (예: 레거시 함수)
+pinion characterize legacy/foo.py --function bar --out tests/test_bar_pinned.py
+
+# 또는 클래스 메서드 (v2.0)
+pinion characterize legacy/cart.py --class Cart --method total --out tests/test_cart_pinned.py
+
+# Claude Code MCP 서버로 등록
+claude mcp add pinion -- pinion-mcp serve
+```
+
+### 자세한 문서 (한국어 우선)
+
+| 문서 | 설명 |
+|---|---|
+| [`docs/USER_GUIDE.md`](docs/USER_GUIDE.md) | **쉬운 사용 매뉴얼 (한국어)** — 설치 / 3대 LLM 키 발급법 / CLI / MCP / FAQ / Troubleshooting |
+| [`docs/SPEC.md`](docs/SPEC.md) | v1 설계 단일 진리원 (영문, 13 sections) |
+| [`docs/V2_ROADMAP.md`](docs/V2_ROADMAP.md) | v2.0~v2.4 + v3 차기 로드맵 (영문) |
+| [`examples/dogfooding/README.md`](examples/dogfooding/README.md) | Pinion 자체에 적용한 정직한 한계 보고서 (한 문단 한국어 요약 포함) |
+| [`docs/QA_REPORT.md`](docs/QA_REPORT.md) | 품질 검증 리포트 (영문) |
+
+### 진행 현황
+
+- ✅ **v1** (Python pure functions) — 80개 단위 테스트 통과
+- ✅ **v2.0** (클래스 메서드) — `@dataclass`·Pydantic·일반 클래스 모두 박제 가능. 30개 테스트 추가 → 110개
+- ✅ **v2.0.1** (dogfooding 핫픽스) — setup vs method 예외 귀속 분리. 단위 테스트 2개 추가 → **112개 통과**
+- ✅ **5개 LLM provider** — 실제 Gemini 2.5 Flash로 데모 검증 완료
+- ⏳ v2.1 async / v2.2 mock adapter / v2.3 golden-master diff / v2.4 source-hash cache (설계 완료, 구현 대기)
 
 ---
 
