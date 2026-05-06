@@ -9,12 +9,10 @@ from __future__ import annotations
 import pytest
 from pydantic import SecretStr
 
-from pinion import llm_client as _llm_client_mod
 from pinion import providers
 from pinion.exceptions import LLMConfigError, SynthesisError
 from pinion.llm_client import LLMClient, LLMClientProtocol
 from pinion.models import LLMProviderConfig
-
 
 # ---------------------------------------------------------------------------
 # build_config_from_env: env -> config
@@ -209,7 +207,7 @@ def test_complete_anthropic_routes_through_litellm(monkeypatch: pytest.MonkeyPat
     client = LLMClient(config=cfg)
 
     captured: dict = {}
-    import litellm  # noqa: PLC0415
+    import litellm
 
     monkeypatch.setattr(litellm, "completion", _fake_completion_factory(captured, text="hi"))
 
@@ -229,7 +227,7 @@ def test_complete_openai_routes_through_litellm(monkeypatch: pytest.MonkeyPatch)
     client = LLMClient(config=cfg)
 
     captured: dict = {}
-    import litellm  # noqa: PLC0415
+    import litellm
 
     monkeypatch.setattr(litellm, "completion", _fake_completion_factory(captured, text="hi"))
 
@@ -248,7 +246,7 @@ def test_complete_gemini_routes_through_litellm(monkeypatch: pytest.MonkeyPatch)
     client = LLMClient(config=cfg)
 
     captured: dict = {}
-    import litellm  # noqa: PLC0415
+    import litellm
 
     monkeypatch.setattr(litellm, "completion", _fake_completion_factory(captured, text="ok"))
 
@@ -269,7 +267,7 @@ def test_complete_enterprise_gateway_uses_api_base(monkeypatch: pytest.MonkeyPat
     client = LLMClient(config=cfg)
 
     captured: dict = {}
-    import litellm  # noqa: PLC0415
+    import litellm
 
     monkeypatch.setattr(litellm, "completion", _fake_completion_factory(captured, text="ok"))
 
@@ -294,7 +292,7 @@ def test_complete_wraps_litellm_errors_as_synthesis_error(monkeypatch: pytest.Mo
     client = LLMClient(config=cfg)
 
     captured: dict = {}
-    import litellm  # noqa: PLC0415
+    import litellm
 
     monkeypatch.setattr(
         litellm,

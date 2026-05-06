@@ -10,7 +10,7 @@ import pytest
 
 from pinion.analyzer import profile_method
 from pinion.exceptions import SynthesisError
-from pinion.models import FunctionProfile, InputCase, MethodSetup
+from pinion.models import FunctionProfile, MethodSetup
 from pinion.synthesizer import synthesize_method_inputs
 
 FIXTURES = Path(__file__).parent / "fixtures"

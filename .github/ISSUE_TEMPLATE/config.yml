@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Discussions (questions, ideas, show & tell)
+    url: https://github.com/namojo/pinion/discussions
+    about: For open-ended questions, design discussions, or sharing how you use Pinion. File a bug or feature request only when you have something specific.
+  - name: Security vulnerability
+    url: https://github.com/namojo/pinion/security/advisories/new
+    about: Please disclose security issues privately, not as public issues.

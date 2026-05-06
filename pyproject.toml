@@ -110,7 +110,13 @@ select = [
     "RUF", # ruff-specific
 ]
 ignore = [
-    "E501",  # line too long (handled by formatter)
+    "E501",   # line too long (handled by formatter)
+    "SIM102", # nested-if collapse — sometimes hurts readability when conditions are heterogeneous
+    "SIM105", # contextlib.suppress over try/except/pass — try/except is clearer for sandbox code
+    "SIM108", # ternary-over-if — verbose forms are clearer when branches do real work
+    "SIM117", # combine multiple with statements — separating side-effect setup blocks reads better
+    "B008",   # function call in default — typer commands rely on `typer.Option(...)` defaults
+    "B905",   # zip() without strict — explicit strict=False everywhere is noisy
 ]
 
 [tool.pytest.ini_options]

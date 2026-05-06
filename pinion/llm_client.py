@@ -74,7 +74,7 @@ class LLMClient:
     # -- factories -----------------------------------------------------------
 
     @classmethod
-    def from_env(cls) -> "LLMClient":
+    def from_env(cls) -> LLMClient:
         """Build a client by reading environment variables.
 
         Equivalent to ``LLMClient(build_config_from_env())``.
@@ -154,7 +154,7 @@ class LLMClient:
 
         try:
             response = litellm.completion(**call_kwargs)
-        except Exception as exc:  # noqa: BLE001 — LiteLLM errors are heterogeneous
+        except Exception as exc:
             raise SynthesisError(
                 f"LLM call failed: {type(exc).__name__}: {exc}",
                 hint=(

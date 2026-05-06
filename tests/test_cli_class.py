@@ -45,7 +45,6 @@ def test_class_method_invokes_engine_characterize_method(
     def fake_characterize_method(**kwargs):
         captured.update(kwargs)
         from pinion.models import (
-            BehaviorCapture,
             CharacterizationResult,
             CoverageReport,
             FunctionProfile,

@@ -30,7 +30,6 @@ from .exceptions import (
     SynthesisError,
 )
 
-
 # ---------------------------------------------------------------------------
 # Typer app
 # ---------------------------------------------------------------------------
@@ -52,7 +51,7 @@ def _version_callback(value: bool) -> None:
 
 @app.callback()
 def _root(
-    version: bool = typer.Option(  # noqa: B008
+    version: bool = typer.Option(
         False,
         "--version",
         callback=_version_callback,
@@ -70,79 +69,79 @@ def _root(
 
 @app.command("characterize")
 def characterize_cmd(
-    file: Path = typer.Argument(  # noqa: B008
+    file: Path = typer.Argument(
         ...,
         exists=False,  # let the analyzer raise a clean error if missing
         readable=False,
         help="Python file containing the target function.",
     ),
-    function: str | None = typer.Option(  # noqa: B008
+    function: str | None = typer.Option(
         None,
         "--function",
         "-f",
         help="Target function name. If omitted, runs against all pure top-level functions.",
     ),
-    class_name: str | None = typer.Option(  # noqa: B008
+    class_name: str | None = typer.Option(
         None,
         "--class",
         help="v2: Target class name. Combine with --method to characterize one method, or use alone to characterize all public methods.",
     ),
-    method: str | None = typer.Option(  # noqa: B008
+    method: str | None = typer.Option(
         None,
         "--method",
         help="v2: Target method name (requires --class).",
     ),
-    out: Path | None = typer.Option(  # noqa: B008
+    out: Path | None = typer.Option(
         None,
         "--out",
         "-o",
         help="Where to write the generated pytest file. Default: stdout.",
     ),
-    coverage_threshold: float = typer.Option(  # noqa: B008
+    coverage_threshold: float = typer.Option(
         0.8,
         "--coverage-threshold",
         min=0.0,
         max=1.0,
         help="Coverage threshold (line + branch).",
     ),
-    max_cases: int = typer.Option(  # noqa: B008
+    max_cases: int = typer.Option(
         10,
         "--max-cases",
         min=1,
         help="Max input cases per synthesis round.",
     ),
-    max_rounds: int = typer.Option(  # noqa: B008
+    max_rounds: int = typer.Option(
         3,
         "--max-rounds",
         min=1,
         help="Max LLM synthesis rounds.",
     ),
-    allow_impure: bool = typer.Option(  # noqa: B008
+    allow_impure: bool = typer.Option(
         False,
         "--allow-impure",
         help="Opt in to functions flagged as impure by the analyzer.",
     ),
-    allow_stateful: bool = typer.Option(  # noqa: B008
+    allow_stateful: bool = typer.Option(
         False,
         "--allow-stateful",
         help="v2: Opt in to methods that mutate instance attributes.",
     ),
-    provider: str | None = typer.Option(  # noqa: B008
+    provider: str | None = typer.Option(
         None,
         "--provider",
         help="Override PINION_LLM_PROVIDER for this run.",
     ),
-    model: str | None = typer.Option(  # noqa: B008
+    model: str | None = typer.Option(
         None,
         "--model",
         help="Override PINION_LLM_MODEL for this run.",
     ),
-    json_out: bool = typer.Option(  # noqa: B008
+    json_out: bool = typer.Option(
         False,
         "--json",
         help="Emit a JSON CharacterizationResult to stdout instead of pytest code.",
     ),
-    quiet: bool = typer.Option(  # noqa: B008
+    quiet: bool = typer.Option(
         False,
         "--quiet",
         help="Suppress non-essential logging.",
@@ -345,7 +344,7 @@ def mcp_serve_entry() -> None:
     args = parser.parse_args()
 
     if args.version:
-        print(f"pinion-mcp {__version__}")  # noqa: T201
+        print(f"pinion-mcp {__version__}")
         return
 
     if args.cmd is None:

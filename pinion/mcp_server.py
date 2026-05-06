@@ -42,7 +42,7 @@ def _build_server() -> Any:
     server = FastMCP("pinion")
 
     @server.tool()
-    def characterize_function(  # noqa: D401 — see SPEC §5.1 description
+    def characterize_function(
         file_path: str,
         function_name: str,
         max_cases: int = 10,
@@ -196,7 +196,7 @@ def _build_server() -> Any:
                 "ok": False,
                 **_error_to_dict(exc),
             }
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             info["ok"] = False
             info["probe"] = {
                 "ok": False,

@@ -159,7 +159,7 @@ def characterize(
         )
     except EmitterError:
         raise
-    except Exception as exc:  # noqa: BLE001 — wrap unexpected failures
+    except Exception as exc:
         raise EmitterError(
             f"emitter failed: {type(exc).__name__}: {exc}",
             hint="Check the emitter template and the FunctionProfile shape.",
@@ -362,7 +362,7 @@ def characterize_method(
         )
     except EmitterError:
         raise
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         raise EmitterError(
             f"emitter failed: {type(exc).__name__}: {exc}",
             hint="Check the emitter template and the FunctionProfile shape.",

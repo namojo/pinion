@@ -26,7 +26,7 @@ class Counter:
         self.value = 0
 
     @classmethod
-    def zero(cls) -> "Counter":
+    def zero(cls) -> Counter:
         return cls(start=0)
 
     @staticmethod

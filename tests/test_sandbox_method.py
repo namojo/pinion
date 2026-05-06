@@ -4,8 +4,6 @@ from __future__ import annotations
 
 from pathlib import Path
 
-import pytest
-
 from pinion.models import InputCase, MethodSetup, PostInitCall
 from pinion.sandbox import execute_method
 

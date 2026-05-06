@@ -169,8 +169,8 @@ def test_setup_phase_exception_inlines_failing_call() -> None:
     error). The emitter must inline the partial setup and assert on the
     failing call directly.
     """
-    from pinion.analyzer import profile_method  # local import to avoid v1 path  # noqa: PLC0415
-    from pinion.models import MethodSetup, PostInitCall  # noqa: PLC0415
+    from pinion.analyzer import profile_method  # local import to avoid v1 path
+    from pinion.models import MethodSetup, PostInitCall
 
     cart_path = FIXTURES.parent.parent / "examples" / "demo_legacy_class.py"
     profile = profile_method(cart_path, "Cart", "total")
@@ -224,8 +224,8 @@ def test_construction_phase_exception_wraps_constructor() -> None:
     """v2.0.1 — captures with raised_during='construction' assert on the
     constructor call itself, with no instance ever bound.
     """
-    from pinion.analyzer import profile_method  # noqa: PLC0415
-    from pinion.models import MethodSetup  # noqa: PLC0415
+    from pinion.analyzer import profile_method
+    from pinion.models import MethodSetup
 
     cart_path = FIXTURES.parent.parent / "examples" / "demo_legacy_class.py"
     profile = profile_method(cart_path, "Cart", "total")

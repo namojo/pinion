@@ -127,14 +127,14 @@ class EmitterError(PinionError):
 
 
 __all__ = [
-    "PinionError",
     "AnalyzerError",
-    "SynthesisError",
-    "SandboxError",
-    "SandboxTimeout",
-    "SandboxResourceLimit",
-    "SandboxCrash",
     "CoverageError",
-    "LLMConfigError",
     "EmitterError",
+    "LLMConfigError",
+    "PinionError",
+    "SandboxCrash",
+    "SandboxError",
+    "SandboxResourceLimit",
+    "SandboxTimeout",
+    "SynthesisError",
 ]

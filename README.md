@@ -3,10 +3,10 @@
 > **Lock legacy code behavior into pytest — so you can finally refactor it.**
 
 [![PyPI](https://img.shields.io/pypi/v/pinion-mcp.svg)](https://pypi.org/project/pinion-mcp/)
+[![CI](https://github.com/namojo/pinion/actions/workflows/ci.yml/badge.svg)](https://github.com/namojo/pinion/actions/workflows/ci.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-informational.svg)](https://www.python.org/)
 [![MCP](https://img.shields.io/badge/protocol-MCP-7c3aed.svg)](https://modelcontextprotocol.io/)
-[![Tests](https://img.shields.io/badge/tests-112%20passing-success.svg)](#)
 
 Pinion is an **AI-powered characterization-test generator** that reads a Python function or class method, synthesizes representative inputs, captures the function's actual behavior in a sandbox, and emits a self-contained `pytest` file that locks that behavior in. It runs as a CLI and as a stdio Model Context Protocol (MCP) server, so it works inside Claude Code, Claude Desktop, Cursor, Cline, Codex CLI, Gemini CLI, Zed, `revfactory/harness`, and any other MCP-aware client.
 

@@ -28,8 +28,9 @@ from __future__ import annotations
 import json
 import logging
 import re
+from collections.abc import Iterable
 from pathlib import Path
-from typing import Any, Iterable, Protocol, runtime_checkable
+from typing import Any, Protocol, runtime_checkable
 
 from pydantic import ValidationError
 
@@ -682,11 +683,11 @@ def _parse_and_validate_method_cases(
 
 
 __all__ = [
+    "DEFAULT_MAX_TOKENS",
+    "DEFAULT_TEMPERATURE",
     "LLMClientProtocol",
     "synthesize_inputs",
     "synthesize_method_inputs",
-    "DEFAULT_TEMPERATURE",
-    "DEFAULT_MAX_TOKENS",
 ]
 
 

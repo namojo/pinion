@@ -203,7 +203,7 @@ def execute(
         start = time.perf_counter()
 
         try:
-            proc = subprocess.run(  # noqa: S603 — controlled argv
+            proc = subprocess.run(
                 cmd_argv,
                 input=json.dumps(cmd_payload),
                 capture_output=True,
@@ -422,7 +422,7 @@ def execute_method(
         cmd_argv = [sys.executable, "-s", "-m", "pinion._sandbox_driver"]
         start = time.perf_counter()
         try:
-            proc = subprocess.run(  # noqa: S603 — controlled argv
+            proc = subprocess.run(
                 cmd_argv,
                 input=json.dumps(cmd_payload),
                 capture_output=True,

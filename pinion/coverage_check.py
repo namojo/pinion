@@ -26,9 +26,10 @@ import ast
 import importlib.util
 import logging
 import sys
+from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
-from typing import Any, Iterator
+from typing import Any
 
 try:  # pragma: no cover - exercised only if env is broken
     import coverage as _cov_mod
@@ -144,7 +145,7 @@ def _drive(
         try:
             func(*case.args, **case.kwargs)
             results.append((case.id, None))
-        except BaseException as exc:  # noqa: BLE001 - intentional broad capture
+        except BaseException as exc:
             results.append((case.id, exc))
     return results
 
@@ -207,7 +208,7 @@ def _summarize(
     arcs_total: list[tuple[int, int]] = []
     arcs_executed: list[tuple[int, int]] = []
     try:
-        analyzer = cov._analyze(file_str)  # noqa: SLF001 — no public alternative for arcs
+        analyzer = cov._analyze(file_str)
         arc_attr = getattr(analyzer, "arc_possibilities", None)
         if callable(arc_attr):
             arcs_total = list(arc_attr())
@@ -360,7 +361,7 @@ def _drive_method(
                 target = getattr(cls, method_name, None)
             target(*list(case.args), **dict(case.kwargs))
             results.append((case.id, None))
-        except BaseException as exc:  # noqa: BLE001
+        except BaseException as exc:
             results.append((case.id, exc))
     return results
 

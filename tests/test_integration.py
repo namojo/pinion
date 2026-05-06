@@ -18,7 +18,6 @@ Coverage focus:
 from __future__ import annotations
 
 import json
-import os
 import subprocess
 import sys
 import textwrap
@@ -30,8 +29,6 @@ import pytest
 from pinion import engine
 from pinion.exceptions import LLMConfigError
 from pinion.llm_client import LLMClient
-from pinion.models import LLMProviderConfig
-
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEMO_FILE = REPO_ROOT / "examples" / "demo_legacy.py"
@@ -316,6 +313,6 @@ def test_mcp_server_registers_three_tools() -> None:
 
     server = mcp_server.get_server()
     # Use the tool manager (FastMCP internal) to enumerate.
-    tools = server._tool_manager.list_tools()  # noqa: SLF001
+    tools = server._tool_manager.list_tools()
     names = set(getattr(t, "name", None) or t["name"] for t in tools)
     assert {"characterize_function", "characterize_module", "health_check"} <= names

@@ -33,7 +33,6 @@ import sys
 import time
 import traceback
 
-
 # ---------------------------------------------------------------------------
 # Defensive bootstrap (network kill, env scrubbing)
 # ---------------------------------------------------------------------------
@@ -131,7 +130,7 @@ def _truncate(s: str, limit: int = _TRUNC_BYTES) -> str:
 def _safe_repr(obj: object) -> str:
     try:
         return repr(obj)
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         return f"<unreprable {type(obj).__name__}: {exc!r}>"
 
 
@@ -185,7 +184,7 @@ def _run_one_case(
     try:
         result = fn(*args, **kwargs)
         return_repr = _truncate(_safe_repr(result))
-    except BaseException as exc:  # noqa: BLE001 — capture everything
+    except BaseException as exc:
         exc_type = _exception_qualname(exc)
         exc_repr = _safe_repr(exc)
         # Heuristic: detect our own network kill-switch so the caller can mark
@@ -279,7 +278,7 @@ def _run_one_method_case(
         result = target(*args, **kwargs)
         return_repr = _truncate(_safe_repr(result))
         phase = "none"  # clean run
-    except BaseException as exc:  # noqa: BLE001
+    except BaseException as exc:
         exc_type = _exception_qualname(exc)
         exc_repr = _safe_repr(exc)
         if isinstance(exc, OSError) and "network disabled" in str(exc):
@@ -350,7 +349,7 @@ def main() -> int:
 
     try:
         module = _load_module(file_path)
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         sys.stdout.write(
             json.dumps(
                 {

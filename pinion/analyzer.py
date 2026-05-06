@@ -685,9 +685,7 @@ def _build_method_function_profile(
     bound_kind = _classify_decorator_kind(method)
 
     raw_args = _build_arg_specs(method)
-    if bound_kind == "method" and raw_args and raw_args[0].name == "self":
-        public_args = raw_args[1:]
-    elif bound_kind == "classmethod" and raw_args and raw_args[0].name == "cls":
+    if (bound_kind == "method" and raw_args and raw_args[0].name == "self") or (bound_kind == "classmethod" and raw_args and raw_args[0].name == "cls"):
         public_args = raw_args[1:]
     else:
         public_args = raw_args
@@ -776,10 +774,10 @@ def profile_method(
 
 
 __all__ = [
-    "profile_function",
-    "profile_class",
-    "profile_method",
-    "list_top_level_functions",
-    "list_class_methods",
     "IMPURE_PREFIXES",
+    "list_class_methods",
+    "list_top_level_functions",
+    "profile_class",
+    "profile_function",
+    "profile_method",
 ]

@@ -24,12 +24,12 @@ from __future__ import annotations
 
 import ast
 import datetime as _dt
+import hashlib
 import json as _json
 import re
+from collections.abc import Iterable
 from pathlib import Path
-from typing import Any, Iterable
-
-import hashlib
+from typing import Any
 
 from . import __version__ as _PINION_VERSION
 from .exceptions import EmitterError
@@ -499,7 +499,7 @@ def _render_header(
     include_timestamp: bool,
 ) -> str:
     ts = (
-        _dt.datetime.now(tz=_dt.timezone.utc).isoformat(timespec="seconds")
+        _dt.datetime.now(tz=_dt.UTC).isoformat(timespec="seconds")
         if include_timestamp
         else "DETERMINISTIC"
     )

@@ -20,9 +20,9 @@ from .models import (
 )
 
 __all__ = [
-    "__version__",
-    "FunctionProfile",
-    "InputCase",
     "BehaviorCapture",
     "CharacterizationResult",
+    "FunctionProfile",
+    "InputCase",
+    "__version__",
 ]
