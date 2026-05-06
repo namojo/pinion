@@ -1,0 +1,103 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pinion-mcp"
+version = "0.1.0"
+description = "AI-Powered Characterization Test Generator MCP — pin legacy Python behavior into pytest tests so you can refactor safely."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+authors = [
+    { name = "Pinion Contributors", email = "pinion@example.com" },
+]
+keywords = [
+    "mcp",
+    "model-context-protocol",
+    "characterization-tests",
+    "legacy",
+    "modernization",
+    "pytest",
+    "ai",
+    "llm",
+    "testing",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Testing",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Software Development :: Code Generators",
+]
+dependencies = [
+    "pydantic>=2.5",
+    "litellm>=1.50",
+    "mcp>=1.0",
+    "typer>=0.12",
+    "coverage>=7.4",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "pytest-mock>=3.12",
+    "pytest-httpserver>=1.0",
+    "ruff>=0.5",
+]
+
+[project.scripts]
+pinion = "pinion.cli:app"
+pinion-mcp = "pinion.cli:mcp_serve_entry"
+
+[project.urls]
+Homepage = "https://example.com/pinion"
+Repository = "https://example.com/pinion"
+Documentation = "https://example.com/pinion/docs"
+Issues = "https://example.com/pinion/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["pinion"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"pinion/prompts" = "pinion/prompts"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "UP",  # pyupgrade
+    "SIM", # flake8-simplify
+    "RUF", # ruff-specific
+]
+ignore = [
+    "E501",  # line too long (handled by formatter)
+]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = [
+    "-ra",
+    "--strict-markers",
+    "--strict-config",
+]
+markers = [
+    "integration: end-to-end tests that may use a mock LLM server",
+    "slow: tests that take more than 1s",
+]
